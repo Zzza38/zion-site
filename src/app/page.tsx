@@ -73,7 +73,7 @@ export default function Home() {
         },
         {
             title: "T3 Code Metered Updates",
-            description: "I opened a pull request that stops the desktop app from downloading updates in the background on metered connections.",
+            description: "I stopped the desktop app from downloading updates in the background on metered connections, which saves users' data.",
             image: "",
             link: "https://github.com/pingdotgg/t3code",
             prLink: "https://github.com/pingdotgg/t3code/pull/60533",
