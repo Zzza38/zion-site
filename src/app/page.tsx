@@ -71,6 +71,13 @@ export default function Home() {
             link: "https://github.com/UseInterstellar/Interstellar",
             prLink: "https://github.com/UseInterstellar/Interstellar/pull/1194",
         },
+        {
+            title: "T3 Code Metered Updates",
+            description: "I stopped the desktop app from downloading updates in the background on metered connections, which saves users' data.",
+            image: "",
+            link: "https://github.com/pingdotgg/t3code",
+            prLink: "https://github.com/pingdotgg/t3code/pull/60533",
+        },
     ];
 
     return (
