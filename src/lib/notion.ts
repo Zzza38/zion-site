@@ -238,34 +238,30 @@ export function getNotionMediaHref(block: BlockObjectResponse) {
     return `/notion-file/${block.id}`;
 }
 
-const getCachedNotionFileUrl = unstable_cache(
-    async (blockId: string) => {
-        assertNotionConfig();
-
-        const block = await notion.blocks.retrieve({ block_id: blockId });
-
-        if (!isFullBlock(block)) {
-            return null;
-        }
-
-        const file = getNotionMediaFile(block);
-
-        if (!file) {
-            return null;
-        }
-
-        return file.type === "external" ? file.external.url : file.file.url;
-    },
-    ["notion-file-url"],
-    {
-        // Notion signed URLs last ~1 hour; keep well under that.
-        revalidate: 900,
-        tags: ["blog"],
-    },
-);
-
+/**
+ * Looks up a fresh signed URL for a Notion-hosted file. Do not wrap this in
+ * `unstable_cache`: it serves stale entries while revalidating, so the first
+ * request after a quiet period would get a signed URL that already expired.
+ * `/notion-file/[blockId]` limits Notion API calls with CDN caching instead.
+ */
 export async function getNotionFileUrl(blockIdOrUrl: string) {
-    return getCachedNotionFileUrl(normalizePageId(blockIdOrUrl));
+    assertNotionConfig();
+
+    const block = await notion.blocks.retrieve({
+        block_id: normalizePageId(blockIdOrUrl),
+    });
+
+    if (!isFullBlock(block)) {
+        return null;
+    }
+
+    const file = getNotionMediaFile(block);
+
+    if (!file) {
+        return null;
+    }
+
+    return file.type === "external" ? file.external.url : file.file.url;
 }
 
 export function isNotionObjectNotFound(error: unknown) {
